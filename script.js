@@ -1,8 +1,8 @@
 // UI strings set from script, in the page language (<html lang>): en at the root, es/ and pt/ folders.
 var I18N = {
-  en: { imageViewer: 'Image viewer', close: 'Close', zoomHint: 'Click the image to see it at full size', openMenus: 'Open menus', closeMenus: 'Close menus', emailCopied: 'Email copied: ', writeTo: 'Write to ', menu: 'Menu', skills: 'Skills', language: 'Language', cookieTitle: 'Cookies', cookieText: 'This site uses analytics cookies (Google Analytics and Microsoft Clarity) to understand which projects are viewed most. Nothing is measured unless you accept.', cookieAccept: 'Accept', cookieDecline: 'Decline', cookieSettings: 'Cookie settings' },
-  es: { imageViewer: 'Visor de imágenes', close: 'Cerrar', zoomHint: 'Haz clic en la imagen para verla en tamaño completo', openMenus: 'Abrir menús', closeMenus: 'Cerrar menús', emailCopied: 'Correo copiado: ', writeTo: 'Escribe a ', menu: 'Menú', skills: 'Habilidades', language: 'Idioma', cookieTitle: 'Cookies', cookieText: 'Este sitio usa cookies de analítica (Google Analytics y Microsoft Clarity) para saber qué proyectos se ven más. No se mide nada a menos que aceptes.', cookieAccept: 'Aceptar', cookieDecline: 'Rechazar', cookieSettings: 'Configurar cookies' },
-  pt: { imageViewer: 'Visualizador de imagens', close: 'Fechar', zoomHint: 'Clique na imagem para vê-la em tamanho real', openMenus: 'Abrir menus', closeMenus: 'Fechar menus', emailCopied: 'E-mail copiado: ', writeTo: 'Escreva para ', menu: 'Menu', skills: 'Habilidades', language: 'Idioma', cookieTitle: 'Cookies', cookieText: 'Este site usa cookies de análise (Google Analytics e Microsoft Clarity) para entender quais projetos são mais vistos. Nada é medido a menos que você aceite.', cookieAccept: 'Aceitar', cookieDecline: 'Recusar', cookieSettings: 'Configurar cookies' }
+  en: { imageViewer: 'Image viewer', close: 'Close', zoomHint: 'Click the image to see it at full size', openMenus: 'Open menus', closeMenus: 'Close menus', emailCopied: 'Email copied: ', writeTo: 'Write to ', menu: 'Menu', skills: 'Skills', language: 'Language', cookieTitle: 'Cookies', cookieText: 'This site uses analytics cookies (Google Analytics and Microsoft Clarity) to understand which projects are viewed most. Nothing is measured unless you accept.', cookieAccept: 'Accept', cookieDecline: 'Decline', cookieSettings: 'Cookie settings', cookieNotice: 'This site uses analytics cookies (Google Analytics and Microsoft Clarity) to understand which projects are viewed most. By continuing to browse, you agree to their use.', cookieGotIt: 'Got it' },
+  es: { imageViewer: 'Visor de imágenes', close: 'Cerrar', zoomHint: 'Haz clic en la imagen para verla en tamaño completo', openMenus: 'Abrir menús', closeMenus: 'Cerrar menús', emailCopied: 'Correo copiado: ', writeTo: 'Escribe a ', menu: 'Menú', skills: 'Habilidades', language: 'Idioma', cookieTitle: 'Cookies', cookieText: 'Este sitio usa cookies de analítica (Google Analytics y Microsoft Clarity) para saber qué proyectos se ven más. No se mide nada a menos que aceptes.', cookieAccept: 'Aceptar', cookieDecline: 'Rechazar', cookieSettings: 'Configurar cookies', cookieNotice: 'Este sitio usa cookies de analítica (Google Analytics y Microsoft Clarity) para saber qué proyectos se ven más. Al seguir navegando, aceptas su uso.', cookieGotIt: 'Entendido' },
+  pt: { imageViewer: 'Visualizador de imagens', close: 'Fechar', zoomHint: 'Clique na imagem para vê-la em tamanho real', openMenus: 'Abrir menus', closeMenus: 'Fechar menus', emailCopied: 'E-mail copiado: ', writeTo: 'Escreva para ', menu: 'Menu', skills: 'Habilidades', language: 'Idioma', cookieTitle: 'Cookies', cookieText: 'Este site usa cookies de análise (Google Analytics e Microsoft Clarity) para entender quais projetos são mais vistos. Nada é medido a menos que você aceite.', cookieAccept: 'Aceitar', cookieDecline: 'Recusar', cookieSettings: 'Configurar cookies', cookieNotice: 'Este site usa cookies de análise (Google Analytics e Microsoft Clarity) para entender quais projetos são mais vistos. Ao continuar navegando, você concorda com o uso.', cookieGotIt: 'Entendi' }
 };
 var T = I18N[(document.documentElement.lang || 'en').slice(0, 2)] || I18N.en;
 
@@ -575,6 +575,11 @@ document.querySelectorAll('.lang-switch a, .mobile-menu__langs a').forEach(funct
     if (localStorage.getItem('analytics-off') === '1') return;
   } catch (e) {}
   var KEY = 'analytics-consent', loaded = false, box;
+  // Visitors in Europe (GDPR) must opt in before anything is measured; elsewhere measurement
+  // starts right away and the notice only informs, with the option to decline.
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var optIn = /^(Europe\/|Atlantic\/(Azores|Madeira|Canary|Faroe|Reykjavik))/.test(tz);
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -616,12 +621,11 @@ document.querySelectorAll('.lang-switch a, .mobile-menu__langs a').forEach(funct
   });
 
   function choose(value) {
-    var was = getChoice();
     setChoice(value);
     hide();
     if (value === 'granted') load();
     // Turning measurement off after it was on: reload so the scripts are gone from the page.
-    else if (was === 'granted') location.reload();
+    else if (loaded) location.reload();
   }
 
   function show() {
@@ -634,9 +638,9 @@ document.querySelectorAll('.lang-switch a, .mobile-menu__langs a').forEach(funct
         '<div class="consent__actions"><button type="button" class="btn btn--soft" data-choice="denied"></button>' +
         '<button type="button" class="btn btn--black" data-choice="granted"></button></div>';
       box.querySelector('.consent__title').textContent = T.cookieTitle;
-      box.querySelector('.consent__text').textContent = T.cookieText;
+      box.querySelector('.consent__text').textContent = optIn ? T.cookieText : T.cookieNotice;
       box.querySelector('[data-choice="denied"]').textContent = T.cookieDecline;
-      box.querySelector('[data-choice="granted"]').textContent = T.cookieAccept;
+      box.querySelector('[data-choice="granted"]').textContent = optIn ? T.cookieAccept : T.cookieGotIt;
       box.addEventListener('click', function (e) {
         var b = e.target.closest('[data-choice]');
         if (b) choose(b.getAttribute('data-choice'));
@@ -660,6 +664,6 @@ document.querySelectorAll('.lang-switch a, .mobile-menu__langs a').forEach(funct
   }
 
   var choice = getChoice();
-  if (choice === 'granted') load();
-  else if (choice !== 'denied') setTimeout(show, 1200);
+  if (choice === 'granted' || (!optIn && choice !== 'denied')) load();
+  if (!choice) setTimeout(show, 1200);
 })();

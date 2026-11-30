@@ -255,3 +255,5 @@ After changing English text in a page:
 - 2026-11-26 — CVs: first Revelo bullet rewritten (design systems documented as Markdown .md files + Claude Artifacts in the design workflow with Claude Code), EN/ES/PT.
 - 2026-11-26 — CVs: percentages written as 50%–70% (summary and first Revelo bullet), EN/ES/PT.
 - 2026-11-26 — Skills replaced on the home page (Design / Research & Testing / AI / Tools, EN/ES/PT) and in the CVs; ES/PT CVs use slightly tighter section spacing to stay on one page.
+- 2026-11-27 — Cookie notice: outside Europe (by time zone), GA4 and Clarity start on entry and the notice only informs ("By continuing to browse, you agree"; Decline / Got it). Visitors in Europe still opt in before anything loads.
+- 2026-11-30 — Skills: added "Agile Methodologies" (Metodologías ágiles / Metodologias ágeis) at the end of Design on the home page and in all CVs.

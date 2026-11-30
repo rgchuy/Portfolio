@@ -70,6 +70,7 @@ STRINGS = [
   ('<li>Heatmap Analysis</li>', '<li>Análisis de mapas de calor</li>', '<li>Análise de mapas de calor</li>'),
   ('<li>Discovery Workshops</li>', '<li>Talleres de discovery</li>', '<li>Workshops de discovery</li>'),
   ('<li>Value Proposition</li>', '<li>Propuesta de valor</li>', '<li>Proposta de valor</li>'),
+  ('<li>Agile Methodologies</li>', '<li>Metodologías ágiles</li>', '<li>Metodologias ágeis</li>'),
   ('<li>Markdown Design-System Docs for AI Workflows</li>', '<li>Documentación de design systems en Markdown para flujos con IA</li>', '<li>Documentação de design systems em Markdown para fluxos com IA</li>'),
   ('<h3>Research &amp; Testing</h3>', '<h3>Investigación y pruebas</h3>', '<h3>Pesquisa e testes</h3>'),
   ('<h3>AI</h3>', '<h3>IA</h3>', '<h3>IA</h3>'),
