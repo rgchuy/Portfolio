@@ -257,3 +257,4 @@ After changing English text in a page:
 - 2026-11-26 — Skills replaced on the home page (Design / Research & Testing / AI / Tools, EN/ES/PT) and in the CVs; ES/PT CVs use slightly tighter section spacing to stay on one page.
 - 2026-11-27 — Cookie notice: outside Europe (by time zone), GA4 and Clarity start on entry and the notice only informs ("By continuing to browse, you agree"; Decline / Got it). Visitors in Europe still opt in before anything loads.
 - 2026-11-30 — Skills: added "Agile Methodologies" (Metodologías ágiles / Metodologias ágeis) at the end of Design on the home page and in all CVs.
+- 2026-12-08 — CV file names now start with the language: EN-Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf, ES-Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf, PT-Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf (links on all pages updated; Vercel redirects the old file names). Same naming for the iCloud CVs and build_cv.py.

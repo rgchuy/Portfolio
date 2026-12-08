@@ -47,7 +47,7 @@ def fix_paths(html):
     """Pages in es/ and pt/ share images, videos, CSS, JS and the CV with the root."""
     html = re.sub(r'\b(src|poster|data-src|href)="(images|assets)/', r'\1="../\2/', html)
     html = html.replace("url('images/", "url('../images/")
-    html = re.sub(r'href="(styles\.css|Jesus-Reyna-[^"]+\.pdf)', r'href="../\1', html)
+    html = re.sub(r'href="(styles\.css|(?:[A-Z]{2}-)?Jesus-Reyna-[^"]+\.pdf)', r'href="../\1', html)
     html = html.replace('src="script.js', 'src="../script.js')
     return html
 

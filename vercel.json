@@ -104,6 +104,21 @@
       "source": "/pt/test-off",
       "destination": "/pt/?notrack=0",
       "permanent": false
+    },
+    {
+      "source": "/Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf",
+      "destination": "/EN-Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Jesus-Reyna-Senior-UX-UI-Product-Designer-CV-ES.pdf",
+      "destination": "/ES-Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Jesus-Reyna-Senior-UX-UI-Product-Designer-CV-PT.pdf",
+      "destination": "/PT-Jesus-Reyna-Senior-UX-UI-Product-Designer-CV.pdf",
+      "permanent": true
     }
   ]
 }
